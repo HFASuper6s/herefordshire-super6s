@@ -170,7 +170,8 @@
   const keyOf=t=>slug(String(t).replace(/,/g,", "));
   function shirtOf(lgId,team){
     const map=(S.shirts&&S.shirts[lgId])||{}, k=slug(team);
-    const hit=Object.keys(map).find(n=>slug(n)===k||slug(n).replace(/-/g,"")===k.replace(/-/g,""));
+    const bare=x=>slug(x).replace(/-(fc|afc)$/,"").replace(/^(fc|afc)-/,"").replace(/-/g,"");
+    const hit=Object.keys(map).find(n=>slug(n)===k||bare(n)===bare(team));
     const raw=hit?map[hit]:detected[k]||"";
     return raw.split(/[\/&,]| and /i).map(norm).filter(Boolean);
   }

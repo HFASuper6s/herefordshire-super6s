@@ -7,56 +7,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light}
+:root{color-scheme:light;--navy:{{site.colors.brand}};--red:{{site.colors.accent}};--cream:#F5E6C1;--ink:#0E1430;--muted:#5B6280;--line:#D5D9E6;--tint:#EEF1F8;--win:#1E8E4E;--draw:#8A93AD;--loss:#C62828}
 *{box-sizing:border-box}
-body{margin:0;background:#E7E9E7;font:14px/1.4 Arial,Helvetica,sans-serif;color:#000}
-.tool{position:sticky;top:0;z-index:5;background:{{site.colors.brand}};color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+body{margin:0;background:#E7E9E7;font:14px/1.35 Archivo,Arial,Helvetica,sans-serif;color:var(--ink)}
+.tool{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .tool a{color:#fff}
-.tool button{font:700 16px Arial,sans-serif;background:{{site.colors.accent}};color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.tool button{font:700 16px Archivo,Arial,sans-serif;background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
 .tool button[disabled]{opacity:.5;cursor:wait}
 .tool .st{font-size:13px;opacity:.9}
 .pages{overflow-x:auto;padding:20px 0 40px}
 .note-box{max-width:600px;margin:40px auto;background:#fff;border-radius:12px;padding:24px;font-size:16px}
-/* A4 sheets */
-.sheet{width:210mm;height:297mm;margin:0 auto 20px;background:#fff;padding:7mm 8mm;box-shadow:0 2px 10px rgba(0,0,0,.15);overflow:hidden}
-.frame{border:1.2pt solid #000;height:100%;padding:4mm 5mm;position:relative;overflow:hidden}
+/* A4 sheet */
+.sheet{width:210mm;height:297mm;margin:0 auto 20px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.band{position:relative;background:var(--navy);color:#fff;padding:6mm 9mm 5mm;display:flex;align-items:center;gap:5mm;overflow:hidden;border-bottom:2.2mm solid var(--red);flex:none}
+.band::after{content:"";position:absolute;right:-14mm;top:50%;width:64mm;height:64mm;transform:translateY(-50%) rotate(-8deg);background:url(/img/badge-watermark.png) center/contain no-repeat;opacity:.10}
+.band img{width:19mm;height:19mm;object-fit:contain;flex:none;position:relative;z-index:1}
+.band .bt{flex:1;position:relative;z-index:1}
+.band .org{font:700 7.5pt Archivo,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.band h1{margin:1mm 0 0;font:900 25pt/0.95 Archivo,Arial,sans-serif;font-stretch:78%;text-transform:uppercase;letter-spacing:.01em}
+.band .when{position:relative;z-index:1;text-align:right;flex:none}
+.band .when b{display:inline-block;background:var(--red);color:#fff;font:800 11pt/1 Archivo,Arial,sans-serif;font-stretch:85%;text-transform:uppercase;letter-spacing:.04em;padding:2.4mm 3.5mm;border-radius:2mm}
+.band .when small{display:block;margin-top:1.6mm;font:600 8pt Archivo,Arial,sans-serif;opacity:.9}
+.body{flex:1 1 0;min-height:0;padding:6mm 9mm 0;position:relative;overflow:hidden}
 .fit{transform-origin:top left}
-.hdr{display:flex;align-items:center;gap:7mm;margin:0 0 4mm}
-.hdr img{width:34mm;height:34mm;object-fit:contain;filter:grayscale(1)}
-.hdr-t{font:italic 900 27pt/1.02 Arial,sans-serif;letter-spacing:-.3pt;text-align:center}
-.hdr-e{font:italic 700 9pt Arial,sans-serif;margin-top:2mm;text-align:center}
-.title{font:italic 700 17pt/1 Arial,sans-serif;text-decoration:underline;margin:0}
-.toprow{display:flex;justify-content:space-between;align-items:center;gap:6mm;margin:0 0 1.5mm}
-.datebox{border:1pt solid #000;flex:0 0 99mm;text-align:center;font:700 14pt/1 Arial,sans-serif;padding:2mm 0}
-.nb{font:italic 700 6.5pt Arial,sans-serif;margin:0 0 7mm}
+.foot{flex:none;display:flex;justify-content:space-between;padding:2.5mm 9mm 4mm;font:600 7pt Archivo,Arial,sans-serif;color:var(--muted);border-top:.4mm solid var(--line);margin:0 9mm}
+.foot span:last-child{color:var(--navy)}
+h2.sh{margin:0 0 2.5mm;font:800 11pt Archivo,Arial,sans-serif;font-stretch:80%;text-transform:uppercase;letter-spacing:.06em;color:var(--navy);display:flex;align-items:center;gap:2.5mm}
+h2.sh::before{content:"";width:1.4mm;height:4.2mm;background:var(--red);border-radius:.5mm}
+.pill{display:inline-block;background:var(--tint);color:var(--navy);font:700 7.5pt Archivo,Arial,sans-serif;padding:1.2mm 2.5mm;border-radius:5mm}
+/* Forms (payments, referees, red cards) */
 table{border-collapse:collapse;width:100%;table-layout:fixed}
-th{font:700 7pt/1.15 Arial,sans-serif;text-align:left;padding:1mm 1.2mm;vertical-align:bottom}
-td{font:700 7pt/1.15 Arial,sans-serif;border:.6pt solid #000;padding:.6mm 1.5mm;height:6.1mm;overflow-wrap:anywhere}
-td.c,th.c{text-align:center}
-thead tr{border-bottom:1.4pt solid #000}
-.pay td.tick{border-right:3mm solid #fff}
-.sec{margin-top:9mm}
-.sec .title{font-size:15pt;margin-bottom:4mm}
-.fx{margin-bottom:10mm}
-.fx td{height:8.5mm;font-size:7.5pt}
-.fxhead{border-bottom:1.4pt solid #000;margin-bottom:3mm}
-.tbl h3{font:700 10.5pt Arial,sans-serif;margin:2.5mm 0 1mm}
-.tbl table td,.tbl table th{font:700 6.8pt/1.1 Arial,sans-serif;border:.6pt solid #000;height:auto;padding:1mm 1.2mm;text-align:center;white-space:nowrap}
-.tbl table{table-layout:auto}
-.tbl table td:nth-child(2),.tbl table th:nth-child(2){text-align:left;width:46%}
-.tbl table thead tr,.tbl table tr:first-child{border-bottom:1.2pt solid #000}
-.tbl img{display:none}
-.tbl .fail{font:700 9pt Arial,sans-serif;color:#B3261E;border:1pt dashed #B3261E;padding:2mm}
-.pitchtop{display:flex;align-items:center;margin-bottom:3mm}
-.pitchtop .title{font-size:12pt;flex:1}
-.pitchtop .big{font:700 22pt Arial,sans-serif;flex:1.4}
-.ref td{height:5.6mm}
-.two{display:grid;grid-template-columns:1fr 66mm;gap:9mm;margin-top:10mm}
-.lbl{display:inline-block;border:.6pt solid #000;font:700 6.5pt Arial,sans-serif;padding:1.5mm 1.5mm;min-width:32mm;margin-bottom:4mm}
-.cards td{height:5.6mm;font-weight:400}
-.cards th{border:.6pt solid #000;padding:1.3mm 1.2mm}
-.cards td.b{font-weight:700}
+.grid th{background:var(--navy);color:#fff;font:700 7pt/1.1 Archivo,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:1.8mm 1.6mm}
+.grid th.c,.grid td.c{text-align:center}
+.grid td{font:600 8pt/1.15 Archivo,Arial,sans-serif;border-bottom:.3mm solid var(--line);border-right:.3mm solid var(--line);padding:1mm 1.6mm;height:6.4mm;overflow-wrap:anywhere}
+.grid td:last-child{border-right:0}
+.grid tbody tr.alt td{background:#F6F7FB}
+.grid tr.grp td{border-top:.5mm solid var(--navy)}
+.grid td.tick::after{content:"";display:block;width:3.6mm;height:3.6mm;border:.35mm solid var(--navy);border-radius:.6mm;margin:auto}
+.grid td.write{background:#fff!important}
+.grid td.time{font-weight:800;color:var(--navy)}
+.grid td.team{font-weight:700}
+/* Fixtures board */
+.pitches-wrap{display:flex;flex-direction:column;gap:3.2mm;height:calc(297mm - 46mm - 18mm)}
+.slot{display:grid;grid-template-columns:22mm 1fr;gap:3mm;flex:1 1 0;min-height:0;max-height:54mm}
+.ko{background:var(--red);color:#fff;border-radius:2.5mm;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 17pt/1 Archivo,Arial,sans-serif;font-stretch:80%}
+.ko small{font:700 6pt Archivo,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:1mm}
+.pitches{display:grid;gap:2.5mm}
+.game{border:.35mm solid var(--line);border-radius:2.5mm;padding:2mm 2.6mm 2.2mm;background:#fff;border-top:1.4mm solid var(--navy);display:flex;flex-direction:column;justify-content:center}
+.game .gh{margin-top:-0.5mm}
+.game .gh{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6mm;font:800 7pt Archivo,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.game .gh span:first-child{color:var(--red)}
+.game .gh span:last-child{color:var(--muted);font-weight:700}
+.tm{display:flex;align-items:center;gap:2.2mm;font:800 11pt/1.1 Archivo,Arial,sans-serif;font-stretch:88%;min-height:8.5mm}
+.tm .shirt{width:8mm;height:8mm;flex:none}
+.vs{font:700 7pt Archivo,Arial,sans-serif;color:var(--muted);margin:.4mm 0 .4mm 10.2mm;letter-spacing:.1em}
+.bib{margin-top:1.4mm;font:700 6.5pt Archivo,Arial,sans-serif;color:#556B00;background:#F1FBD0;border-radius:1mm;padding:.8mm 1.6mm;display:inline-flex;align-items:center;gap:1mm}
+.bib .shirt{width:4mm;height:4mm}
+.empty{border:.35mm dashed var(--line);border-radius:2.5mm;display:grid;place-items:center;color:var(--muted);font:600 7pt Archivo,Arial,sans-serif}
+/* Tables board */
+.lt{margin-bottom:3.2mm;border-radius:2.5mm;overflow:hidden;border:.35mm solid var(--line)}
+.lt .dh{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:1.6mm 3mm}
+.lt .dh b{font:900 10.5pt Archivo,Arial,sans-serif;font-stretch:80%;text-transform:uppercase;letter-spacing:.05em}
+.lt .dh span{font:600 7pt Archivo,Arial,sans-serif;opacity:.85}
+.lt th{font:700 6.3pt Archivo,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:1.2mm 1mm;text-align:center;background:var(--tint)}
+.lt th:nth-child(2){text-align:left}
+.lt td{font:700 8.2pt/1 Archivo,Arial,sans-serif;text-align:center;padding:.9mm 1mm;height:6.1mm;border-top:.25mm solid var(--line)}
+.lt td.pos{font-weight:900;color:var(--navy)}
+.lt td.nm{text-align:left}
+.lt td.nm div{display:flex;align-items:center;gap:1.8mm}
+.lt td.nm .shirt{width:5mm;height:5mm;flex:none}
+.lt td.nm em{font:600 6.3pt Archivo,Arial,sans-serif;font-style:normal;color:var(--muted);margin-left:auto;padding-right:1mm}
+.lt td.pts{font-weight:900;background:var(--tint);color:var(--navy)}
+.lt tr.top td{background:#FFF8E6}
+.lt tr.top td.pts{background:#FCEBC0}
+.lt tr.top td.pos{color:var(--red)}
+.lt tr.space td{color:var(--muted);font-weight:600;font-style:italic}
+.fm{display:inline-flex;gap:.6mm}
+.fm i{width:3.6mm;height:3.6mm;border-radius:.6mm;font:800 5.6pt/3.6mm Archivo,Arial,sans-serif;font-style:normal;color:#fff;display:inline-block;text-align:center}
+.fm .W{background:var(--win)}.fm .D{background:var(--draw)}.fm .L{background:var(--loss)}
+/* Referee sheets */
+.pbig{font:900 13pt Archivo,Arial,sans-serif;font-stretch:80%}
+.ref td{height:9mm;font-size:8.6pt}
+.ref td.box{background:#fff}
+.ref td.box::after{content:"";display:block;width:9mm;height:6mm;border:.35mm solid var(--navy);border-radius:1mm;margin:auto}
+.two{display:grid;grid-template-columns:1fr 64mm;gap:7mm;margin-top:7mm}
+.cards td{height:6.6mm;font-weight:600}
+.cards td.b{font-weight:800}
+.ruled td{height:7mm}
 @media (max-width:820px){.pages{padding:12px}}
 @media print{
   @page{size:A4 portrait;margin:0}
@@ -104,56 +144,69 @@ async function build(){
   const P=L.pack||{}, money=n=>n==null?"":"£"+Number(n).toFixed(2);
   const pitches=[...new Set(games.map(g=>g.pitchNo))].sort((a,b)=>a-b);
   const dt=new Date(D+"T12:00:00");
-  const dayBox=`- ${dt.toLocaleDateString("en-GB",{weekday:"long"}).toUpperCase()} ${dt.getDate()} ${dt.toLocaleDateString("en-GB",{month:"short"}).toUpperCase()} ${dt.getFullYear()} -`;
+  const dayLong=dt.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const dayPill=`${dt.toLocaleDateString("en-GB",{weekday:"short"})} ${dt.getDate()} ${dt.toLocaleDateString("en-GB",{month:"short"})} ${dt.getFullYear()}`;
   const ukDate=`${String(dt.getDate()).padStart(2,"0")}/${String(dt.getMonth()+1).padStart(2,"0")}/${dt.getFullYear()}`;
-  const hdr=`<div class="hdr"><img src="/img/logo.png" alt=""><div><div class="hdr-t">${esc(S.countyFA.toUpperCase())}<br>${esc((S.shortName||"Super 6s").toUpperCase().replace(/6S$/,"6s"))}</div>${S.contactEmail?`<div class="hdr-e">${esc(S.contactEmail)}</div>`:""}</div></div>`;
-  const blank=(n,cols)=>Array.from({length:n},()=>`<tr>${"<td></td>".repeat(cols)}</tr>`).join("");
+  const org=`${S.countyFA} · ${S.shortName||"Super 6s"}`;
+  const site=(S.siteUrl||"").replace(/^https?:\/\//,"");
+  const sheet=(title,inner,extra="")=>`<section class="sheet"><header class="band"><img src="/img/logo.png" alt=""><div class="bt"><div class="org">${esc(org)}</div><h1>${title}</h1></div>
+    <div class="when"><b>${esc(dayPill)}</b><small>${esc(L.name)}${extra?" · "+extra:""}</small></div></header>
+    <div class="body">${inner}</div><footer class="foot"><span>${esc(S.contactEmail||"")}${S.phone?" · "+esc(S.phone):""}</span><span>${esc(site)}</span></footer></section>`;
+  const blank=(n,cols)=>Array.from({length:n},()=>`<tr>${'<td class="write"></td>'.repeat(cols)}</tr>`).join("");
+  const sh=(t,size)=>S6.shirt(L.id,t,size||24);
+  const colourName=t=>{ const c=S6.shirtOf?S6.shirtOf(L.id,t):[]; return c.map(x=>x[0].toUpperCase()+x.slice(1)).join(" / "); };
   document.title=`Paperwork ${L.night} ${ukDate} | ${S.siteName}`;   // also the suggested PDF file name
 
-  // 1. Team payments
-  const payRows=games.flatMap(g=>[g.home,g.away].map(t=>`<tr><td class="tick"></td><td class="c">${esc(g.time)}</td><td class="c">${esc(g.pitchNo)}</td><td>${esc(t)}</td><td class="c">${money(P.fee)}</td><td></td><td></td><td></td><td></td></tr>`)).join("");
-  const staff=[["EM","n/a"],...pitches.map(p=>["Ref",p])].map(([d,p])=>`<tr><td>${d}</td><td class="c">${esc(p)}</td><td></td><td class="c">${esc(P.staffStart||"")}</td><td class="c">${esc(P.staffEnd||"")}</td><td></td><td class="c">BACS - paid Thurs</td><td></td></tr>`).join("");
-  const p1=`<section class="sheet"><div class="frame">${hdr}
-    <div class="toprow"><h1 class="title">TEAM PAYMENTS</h1><div class="datebox">${esc(dayBox)}</div></div>
-    ${P.friendlyFee!=null?`<p class="nb">[NB. FRIENDLY MATCH FEE = ${money(P.friendlyFee)}]</p>`:'<p class="nb">&nbsp;</p>'}
-    <table class="pay"><colgroup><col style="width:7mm"><col style="width:13mm"><col style="width:11mm"><col style="width:38mm"><col style="width:15mm"><col style="width:14mm"><col style="width:14mm"><col style="width:29mm"><col></colgroup>
-    <thead><tr><th>Tick</th><th class="c">Time</th><th class="c">Pitch</th><th class="c">Team Name</th><th class="c">Fee Due</th><th class="c">Fee Collected</th><th class="c">Credit / Arrears</th><th class="c">Captain's Signature</th><th class="c">Notes</th></tr></thead>
+  // 1. Team payments (form for the event manager)
+  let alt=false, lastKey="";
+  const payRows=games.flatMap(g=>{ const key=g.time; const grp=key!==lastKey; lastKey=key; alt=!alt;
+    return [g.home,g.away].map((t,i)=>`<tr class="${alt?"alt":""}${grp&&i===0?" grp":""}"><td class="tick write"></td><td class="c time">${i===0?esc(g.time):""}</td><td class="c">${i===0?esc(g.pitchNo):""}</td><td class="team">${esc(t)}</td><td class="c">${money(P.fee)}</td><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>`); }).join("");
+  const staff=[["EM","–"],...pitches.map(p=>["Referee",p])].map(([d,p])=>`<tr><td class="team">${d}</td><td class="c">${esc(p)}</td><td class="write"></td><td class="c">${esc(P.staffStart||"")}</td><td class="c">${esc(P.staffEnd||"")}</td><td class="write"></td><td class="c">BACS - paid Thurs</td><td class="write"></td></tr>`).join("");
+  const p1=sheet("Team payments",`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3mm"><h2 class="sh" style="margin:0">Match fees</h2>${P.friendlyFee!=null?`<span class="pill">Friendly match fee ${money(P.friendlyFee)}</span>`:""}</div>
+    <table class="grid pay"><colgroup><col style="width:9mm"><col style="width:13mm"><col style="width:11mm"><col style="width:40mm"><col style="width:15mm"><col style="width:16mm"><col style="width:16mm"><col style="width:30mm"><col></colgroup>
+    <thead><tr><th class="c">Paid</th><th class="c">Time</th><th class="c">Pitch</th><th>Team</th><th class="c">Fee due</th><th class="c">Fee collected</th><th class="c">Credit / arrears</th><th>Captain's signature</th><th>Notes</th></tr></thead>
     <tbody>${payRows}</tbody></table>
-    <div class="sec"><h2 class="title">EM / REFEREES</h2>
-    <table class="ref"><colgroup><col style="width:11mm"><col style="width:10mm"><col style="width:36mm"><col style="width:16mm"><col style="width:16mm"><col style="width:14mm"><col style="width:28mm"><col></colgroup>
-    <thead><tr><th>Desc</th><th class="c">Pitch</th><th class="c">Name</th><th class="c">Start</th><th class="c">Finish</th><th class="c">Hrs</th><th class="c">Cash Amount</th><th></th></tr></thead>
-    <tbody>${staff}</tbody></table></div></div></section>`;
+    <h2 class="sh" style="margin-top:6mm">EM / referees</h2>
+    <table class="grid"><colgroup><col style="width:17mm"><col style="width:11mm"><col style="width:38mm"><col style="width:15mm"><col style="width:15mm"><col style="width:12mm"><col style="width:30mm"><col></colgroup>
+    <thead><tr><th>Role</th><th class="c">Pitch</th><th>Name</th><th class="c">Start</th><th class="c">Finish</th><th class="c">Hrs</th><th class="c">Cash amount</th><th>Signature</th></tr></thead>
+    <tbody>${staff}</tbody></table>`);
 
-  // 2. League fixtures, grouped by kick-off
+  // 2. Fixtures board (notice board)
   const times=[...new Set(games.map(g=>g.time))];
-  const fxCols='<colgroup><col style="width:27mm"><col style="width:42mm"><col style="width:42mm"><col style="width:24mm"><col style="width:24mm"><col></colgroup>';
-  const p2=`<section class="sheet"><div class="frame">${hdr}<h1 class="title" style="margin:2mm 0 6mm">LEAGUE FIXTURES</h1>
-    <table class="fxhead">${fxCols}<thead><tr><th>Division</th><th>Home Team</th><th>Away Team</th><th class="c">Date</th><th class="c">Time</th><th class="c">Pitch</th></tr></thead></table>
-    ${times.map(t=>`<table class="fx">${fxCols}<tbody>${games.filter(g=>g.time===t).map(g=>`<tr><td>${esc(g.division)}</td><td>${esc(g.home)}</td><td>${esc(g.away)}</td><td class="c">${ukDate}</td><td class="c">${esc(g.time)}</td><td class="c">Pitch ${esc(g.pitchNo)}</td></tr>`).join("")}</tbody></table>`).join("")}
-    </div></section>`;
+  const gameCard=g=>{ const bibs=S6.clash(L.id,g.home,g.away);
+    return `<div class="game"><div class="gh"><span>Pitch ${esc(g.pitchNo)}</span><span>${esc(g.division)}</span></div>
+      <div class="tm">${sh(g.home)}<span>${esc(g.home)}</span></div><div class="vs">V</div><div class="tm">${bibs?S6.bibSVG(24):sh(g.away)}<span>${esc(g.away)}</span></div>
+      ${bibs?`<div class="bib">Shirts clash: ${esc(g.away)} wear bibs</div>`:""}</div>`; };
+  const p2=sheet("Fixtures",`<div class="pitches-wrap">${times.map(t=>`<div class="slot"><div class="ko"><small>Kick-off</small>${esc(t)}</div>
+      <div class="pitches" style="grid-template-columns:repeat(${pitches.length},1fr)">${pitches.map(p=>{ const g=games.find(x=>x.time===t&&x.pitchNo===p); return g?gameCard(g):'<div class="empty">No game</div>'; }).join("")}</div></div>`).join("")}</div>`, `${games.length} games`);
 
-  // 3. League tables (live from FA Full-Time)
-  const p3=`<section class="sheet"><div class="frame">${hdr}<h1 class="title" style="margin:0 0 2mm">LEAGUE TABLES</h1>
-    ${L.divisions.map(d=>`<div class="tbl"><h3>${esc(d.name)}</h3><div data-code="${esc(d.table)}">Loading table…</div></div>`).join("")}</div></section>`;
+  // 3. League tables board: results up to the night before, from the site's own data (uploads + Full-Time scores)
+  const all=await S6.loadFixtures(L).catch(()=>fx);
+  const before=(all||fx).filter(f=>f.ymd<D);
+  const tables=L.divisions.map(d=>{ const dg=S6.divGames(before,d.name); const rows=S6.table(dg); const size=d.size||6;
+    const body=rows.map(r=>`<tr class="${r.pos===1&&r.p>0?"top":""}"><td class="pos">${r.pos}</td><td class="nm"><div>${sh(r.team)}<span>${esc(r.team)}</span><em>${esc(colourName(r.team))}</em></div></td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.f}</td><td>${r.a}</td><td>${r.gd>0?"+":""}${r.gd}</td><td class="pts">${r.pts}</td><td><span class="fm">${r.form.slice(-5).map(x=>`<i class="${x}">${x}</i>`).join("")}</span></td></tr>`).join("")
+      + Array.from({length:Math.max(0,size-rows.length)},(_,i)=>`<tr class="space"><td class="pos">${rows.length+i+1}</td><td class="nm" colspan="10">Space available</td></tr>`).join("");
+    const played=dg.filter(g=>g.played).length;
+    return `<div class="lt"><div class="dh"><b>${esc(d.name)}</b><span>${played} games played</span></div><table><colgroup><col style="width:8mm"><col><col style="width:8mm"><col style="width:8mm"><col style="width:8mm"><col style="width:8mm"><col style="width:9mm"><col style="width:9mm"><col style="width:10mm"><col style="width:11mm"><col style="width:23mm"></colgroup>
+      <thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>F</th><th>A</th><th>GD</th><th>Pts</th><th>Form</th></tr></thead><tbody>${body}</tbody></table></div>`; }).join("");
+  const p3=sheet("League tables",tables,"Results to "+esc(EM.longDate(EM.addDays(D,-1))));
 
   // 4. One referee sheet per pitch
-  const suspRows=susp.map(s=>`<tr><td>${esc(s.name)}</td><td${s.allPlayers?' class="b"':""}>${esc(s.team)}</td></tr>`).join("")||'<tr><td>None</td><td></td></tr>';
-  const refCols='<colgroup><col style="width:21mm"><col style="width:39mm"><col style="width:12mm"><col style="width:39mm"><col style="width:12mm"><col style="width:24mm"><col style="width:13mm"><col></colgroup>';
-  const pitchPages=pitches.map(p=>`<section class="sheet"><div class="frame">
-    <div class="pitchtop"><h1 class="title">LEAGUE FIXTURES</h1><div class="big">PITCH ${esc(p)}</div></div>
-    <table class="ref">${refCols}<thead><tr><th>Division</th><th>Home Team</th><th class="c">Goals</th><th>Away Team</th><th class="c">Goals</th><th class="c">MOM</th><th class="c">Time</th><th class="c">Pitch</th></tr></thead>
-    <tbody>${games.filter(g=>g.pitchNo===p).map(g=>`<tr><td>${esc(g.division)}</td><td>${esc(g.home)}</td><td></td><td>${esc(g.away)}</td><td></td><td></td><td class="c">${esc(g.time)}</td><td class="c">Pitch ${esc(p)}</td></tr>`).join("")}</tbody></table>
+  const suspRows=susp.map(s=>`<tr><td>${esc(s.name)}</td><td class="${s.allPlayers?"b":""}">${esc(s.team)}</td></tr>`).join("")||'<tr><td>None</td><td></td></tr>';
+  const pitchPages=pitches.map(p=>sheet(`Pitch ${esc(p)}`,`
+    <h2 class="sh">Results</h2>
+    <table class="grid ref"><colgroup><col style="width:15mm"><col style="width:25mm"><col style="width:39mm"><col style="width:16mm"><col style="width:39mm"><col style="width:16mm"><col></colgroup>
+    <thead><tr><th class="c">Time</th><th>Division</th><th>Home team</th><th class="c">Goals</th><th>Away team</th><th class="c">Goals</th><th class="c">MOM</th></tr></thead>
+    <tbody>${games.filter(g=>g.pitchNo===p).map(g=>`<tr><td class="c time">${esc(g.time)}</td><td>${esc(g.division)}</td><td class="team">${esc(g.home)}</td><td class="box"></td><td class="team">${esc(g.away)}${S6.clash(L.id,g.home,g.away)?' <span class="pill" style="font-size:6pt;padding:.6mm 1.6mm">bibs</span>':""}</td><td class="box"></td><td class="write"></td></tr>`).join("")}</tbody></table>
     <div class="two">
-      <div><div class="lbl">RED CARDS</div><table class="cards"><colgroup><col style="width:30%"><col style="width:30%"><col></colgroup><thead><tr><th>NAME</th><th>TEAM</th><th>DETAILS</th></tr></thead><tbody>${blank(7,3)}</tbody></table></div>
-      <div><div class="lbl">SUSPENDED PLAYERS</div><table class="cards"><thead><tr><th>NAME</th><th>TEAM</th></tr></thead><tbody>${suspRows}</tbody></table></div>
-    </div></div></section>`).join("");
-
+      <div><h2 class="sh">Red cards</h2><table class="grid cards ruled"><colgroup><col style="width:30%"><col style="width:30%"><col></colgroup><thead><tr><th>Name</th><th>Team</th><th>Details</th></tr></thead><tbody>${blank(12,3)}</tbody></table></div>
+      <div><h2 class="sh">Suspended players</h2><table class="grid cards"><thead><tr><th>Name</th><th>Team</th></tr></thead><tbody>${suspRows}</tbody></table></div>
+    </div>`, `${games.filter(g=>g.pitchNo===p).length} games`)).join("");
   $("pages").innerHTML=p1+p2+p3+pitchPages;
-  $("st").textContent=`${L.name}, ${EM.longDate(D)}: ${games.length} games, ${susp.length} suspensions. Loading tables…`;
+  if(document.fonts&&document.fonts.ready) await document.fonts.ready;
   fitPages();
-  const ok=await loadTables();
-  fitPages();
-  $("st").textContent=`${L.name}, ${EM.longDate(D)}: ${games.length} games, ${susp.length} suspensions.${ok?"":" Some tables did not load - check FA Full-Time, then reload."}`;
+  $("st").textContent=`${L.name}, ${EM.longDate(D)}: ${games.length} games, ${susp.length} suspensions.`;
   $("dl").disabled=false;
 }
 
@@ -178,14 +231,15 @@ function loadTables(){
 // Every sheet must print on exactly one A4 page: if its content is taller (or wider) than the
 // frame, shrink that sheet's content evenly until it fits. Runs after the tables arrive too.
 function fitPages(){
-  document.querySelectorAll(".sheet .frame").forEach(fr=>{
+  document.querySelectorAll(".sheet .body").forEach(fr=>{
     let w=fr.querySelector(":scope > .fit");
     if(!w){ w=document.createElement("div"); w.className="fit"; while(fr.firstChild) w.appendChild(fr.firstChild); fr.appendChild(w); }
-    w.style.transform=""; w.style.width="";
+    w.style.zoom=""; w.style.width="";
     const cs=getComputedStyle(fr), padV=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom), padH=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
     const availH=fr.clientHeight-padV, availW=fr.clientWidth-padH;
-    const k=Math.min(1, availH/w.scrollHeight, availW/w.scrollWidth);
-    if(k<1){ w.style.width=(availW/k)+"px"; const k2=Math.min(1,availH/w.scrollHeight); w.style.transform=`scale(${k2})`; w.dataset.scale=k2.toFixed(3); }
+    // Shrink evenly with CSS zoom (it changes layout size, so nothing spills when printing)
+    const h=w.scrollHeight, k=Math.min(1, availH/h);
+    if(k<1){ w.style.zoom=k; w.style.width=(availW/k)+"px"; let k2=k, n=0; while(w.getBoundingClientRect().height>availH+0.5&&n++<8){ k2*=0.99; w.style.zoom=k2; w.style.width=(availW/k2)+"px"; } w.dataset.scale=k2.toFixed(3); }
     else w.dataset.scale="1";
   });
 }
