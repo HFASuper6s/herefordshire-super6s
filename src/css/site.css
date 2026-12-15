@@ -685,7 +685,9 @@ img.fit-contain{background:#1b2a1b}
 .tk-sw button{min-width:44px;min-height:36px;padding:6px 10px;font-size:.78rem}
 .sec-head a.stamp{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .divtable header a{display:inline-flex;align-items:center;min-height:44px}
-.match .h a,.match .a a,.lt .tname{display:inline-flex;align-items:center;min-height:32px}
+.match .h a,.match .a a{display:inline-flex;align-items:center;min-height:32px}
+.lt .tname{display:flex;min-height:32px;max-width:100%}
+.lt td:nth-child(2){overflow:hidden}
 .help .more{display:inline-flex;align-items:center;min-height:44px}
 .agree-box input{width:28px;height:28px}
 .venue-link,.foot-links a{display:inline-block;padding:6px 0}

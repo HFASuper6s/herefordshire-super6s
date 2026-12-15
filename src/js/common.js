@@ -64,6 +64,12 @@
     }).filter(f => f.home && f.away);
   }
 
+  /* Team swaps set in config (league "renames": {"Old team": "New team"}) - a team that replaces
+     another mid-season takes over its fixtures and results without re-uploading the fixture file. */
+  function renamer(lg){
+    const m={}; Object.entries((lg&&lg.renames)||{}).forEach(([a,b])=>{ m[slug(a)]=b; });
+    return n => m[slug(n)]||n;
+  }
   // Data: the event manager's latest upload; falls back to the CSV file in /data
   const cache = {};
   async function loadFixtures(lg){
@@ -73,7 +79,7 @@
       if(r.ok){ const j=await r.json(); if(j && Array.isArray(j.fixtures) && j.fixtures.length){ fx=j.fixtures; fx.updated=j.updated; } } }catch(e){}
     if(!fx){ try{ const r=await fetch("/"+lg.fixturesFile.replace(/^\//,""),{cache:"no-cache"});
       if(r.ok){ fx=rowsToFixtures(parseCSV(await r.text())); if(!fx.length) fx=null; } }catch(e){} }
-    if(fx){ fx.forEach(f=>{ f.home=cleanName(f.home); f.away=cleanName(f.away); f.date=f.ymd?new Date(f.ymd+"T12:00:00"):null; f.dateText=f.ymd; f.venue=f.pitch; f.played=f.hs!=null&&f.as!=null; }); fx.sort((a,b)=>(a.ymd+a.time).localeCompare(b.ymd+b.time)); }
+    if(fx){ const ren=renamer(lg); fx.forEach(f=>{ f.home=ren(cleanName(f.home)); f.away=ren(cleanName(f.away)); f.date=f.ymd?new Date(f.ymd+"T12:00:00"):null; f.dateText=f.ymd; f.venue=f.pitch; f.played=f.hs!=null&&f.as!=null; }); fx.sort((a,b)=>(a.ymd+a.time).localeCompare(b.ymd+b.time)); }
     if(fx && !S.noLiveScores && !/\/admin\//.test(location.pathname)) await addLiveScores(lg, fx);
     return cache[lg.id]=fx;
   }
@@ -131,6 +137,8 @@
       got=all?all.flatMap(parseResults):[];
       try{ if(all) sessionStorage.setItem(key,JSON.stringify({at:Date.now(),results:got})); }catch(e){}
     }
+    const tr={}; Object.entries(lg.renames||{}).forEach(([a,b])=>{ tr[tidy(a)]=tidy(b); });
+    got=got.map(r=>({...r,home:tr[r.home]||r.home,away:tr[r.away]||r.away}));
     let added=0;
     fx.forEach(f=>{ if(f.played) return;
       const H=tidy(f.home), A=tidy(f.away);

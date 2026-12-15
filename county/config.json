@@ -88,7 +88,10 @@
       },
       "hours": "7pm – 10pm",
       "title": "Hereford Academy – Mon",
-      "divisionSize": 6
+      "divisionSize": 6,
+      "renames": {
+        "Old �n� Unathletic": "Old ‘n’ Unathletic"
+      }
     },
     {
       "id": "thursday",
@@ -145,7 +148,10 @@
       },
       "hours": "7pm – 9.40pm",
       "title": "Hereford Academy – Thurs",
-      "divisionSize": 6
+      "divisionSize": 6,
+      "renames": {
+        "The Hopefuls": "Sesko Fenders"
+      }
     }
   ],
   "shirts": {
@@ -173,7 +179,8 @@
       "The Cream Team": "White",
       "Inter Urnan": "Black",
       "To Be Determined": "Red",
-      "Kurt Zuma": "Red"
+      "Kurt Zuma": "Red",
+      "Sesko Fenders": "Blue"
     },
     "monday": {
       "Old ‘n’ Unathletic": "Black",

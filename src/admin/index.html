@@ -233,7 +233,12 @@ nReset(); nLoad();
 function readRows(file){
   return new Promise((res,rej)=>{ const r=new FileReader();
     r.onload=()=>{ try{
-      if(/\.csv$/i.test(file.name)) return res(S6.parseCSV(new TextDecoder().decode(r.result)));
+      if(/\.csv$/i.test(file.name)){
+        // A CSV saved from Excel is usually in the Windows character set, not UTF-8; read it that way
+        // when it isn't valid UTF-8, so curly quotes and accents (e.g. Old ‘n’ Unathletic) survive.
+        let text; try{ text=new TextDecoder("utf-8",{fatal:true}).decode(r.result); }catch(e){ text=new TextDecoder("windows-1252").decode(r.result); }
+        return res(S6.parseCSV(text.replace(/^\uFEFF/,"")));
+      }
       const wb=XLSX.read(r.result,{type:"array",cellDates:true}); const ws=wb.Sheets[wb.SheetNames[0]];
       res(XLSX.utils.sheet_to_json(ws,{header:1,raw:false,dateNF:"yyyy-mm-dd",defval:""}));
     }catch(e){ rej(new Error("That file could not be read. Export it from Full-Time again and retry.")); } };
